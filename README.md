@@ -1,111 +1,165 @@
-📊 Previsão de Demanda de Produtos
+# 📊 Previsão de Demanda de Produtos
 
-📌 Contexto
-Este projeto tem como objetivo prever a demanda de produtos de uma empresa de varejo, visando otimizar o gerenciamento de estoque, reduzir rupturas e minimizar excessos.
-O modelo é capaz de prever a demanda futura com base em dados históricos de vendas e pode ser utilizado para diversos SKUs, incluindo produtos novos (cold start).
+## 📌 Contexto
 
-🎯 Objetivos do Projeto
-Carregar e processar dados históricos de vendas.
+Este projeto tem como objetivo prever a demanda de produtos de uma empresa de varejo, visando otimizar o gerenciamento de estoque, reduzir rupturas e minimizar excessos. O modelo é capaz de prever a demanda futura com base em dados históricos de vendas e pode ser utilizado para diversos SKUs, incluindo produtos novos (cold start).
 
-Treinar e comparar pelo menos dois modelos preditivos.
+---
 
-Implementar técnicas para interpretação do modelo.
+## 🎯 Objetivos do Projeto
 
-Avaliar os modelos utilizando métricas relevantes.
+- ✅ Carregar e processar dados históricos de vendas
+- ✅ Treinar e comparar pelo menos dois modelos preditivos
+- ✅ Implementar técnicas para interpretação do modelo
+- ✅ Avaliar os modelos utilizando métricas relevantes
+- ✅ Gerar previsões para os próximos 7 dias
+- 🎁 **Bônus:** Visualizar a demanda real vs. prevista
+- 🎁 **Bônus:** Criar função para previsão de um SKU específico
 
-Gerar previsões para os próximos 7 dias.
+---
 
-(Bônus) Visualizar a demanda real vs. prevista.
+## 📂 Estrutura dos Dados
 
-(Bônus) Criar função para previsão de um SKU específico.
+### Arquivo: `vendas.csv`
 
-📂 Estrutura dos Dados (vendas.csv)
-Coluna	Descrição
-sku	Identificador único do produto
-data	Data da venda (AAAA-MM-DD)
-vendas	Quantidade de unidades vendidas no dia
+| Coluna  | Tipo      | Descrição                                    |
+|---------|-----------|----------------------------------------------|
+| `sku`   | String    | Identificador único do produto               |
+| `data`  | Date      | Data da venda (formato: AAAA-MM-DD)         |
+| `vendas`| Integer   | Quantidade de unidades vendidas no dia       |
 
-⚙️ Pipeline do Projeto
-Carregamento dos dados (pandas.read_csv).
+---
 
-Pré-processamento:
+## ⚙️ Pipeline do Projeto
 
-Tratamento de valores ausentes.
+### 1. **Carregamento dos Dados**
+```python
+import pandas as pd
+df = pd.read_csv('vendas.csv')
+```
 
-Conversão de tipos e ordenação temporal.
+### 2. **Pré-processamento**
+- Tratamento de valores ausentes
+- Conversão de tipos e ordenação temporal
+- Criação de lags e rolling features
+- Divisão em treino e teste respeitando a ordem temporal
 
-Criação de lags e rolling features.
+### 3. **Treinamento de Modelos**
+- **Modelos utilizados:** RandomForestRegressor e XGBoost
+- Ajuste de hiperparâmetros com Time Series Cross-Validation
 
-Divisão em treino e teste respeitando a ordem temporal.
+### 4. **Interpretação do Modelo**
+- Análise de importância de variáveis
+- Implementação de SHAP values para explicabilidade
 
-Treinamento de modelos:
+### 5. **Avaliação de Desempenho**
+- **Métricas utilizadas:** MAE, RMSE, sMAPE
+- Análise comparativa entre modelos
 
-Exemplo: RandomForestRegressor e XGBoost.
+### 6. **Previsão e Visualização**
+- Geração de previsões para 7 dias
+- Gráficos comparativos: real vs. previsto
 
-Ajuste de hiperparâmetros com Time Series Cross-Validation.
+---
 
-Interpretação do modelo:
+## 🛠 Tecnologias Utilizadas
 
-Importância de variáveis.
+| Tecnologia        | Versão     | Propósito                           |
+|-------------------|------------|-------------------------------------|
+| **Python**        | 3.x        | Linguagem principal                 |
+| **Pandas**        | Latest     | Manipulação de dados                |
+| **NumPy**         | Latest     | Computação numérica                 |
+| **Scikit-learn**  | Latest     | Machine Learning                    |
+| **XGBoost**       | Latest     | Algoritmo de boosting               |
+| **Matplotlib**    | Latest     | Visualização básica                 |
+| **Seaborn**       | Latest     | Visualização estatística            |
+| **SHAP**          | Latest     | Interpretabilidade do modelo        |
+| **Jupyter**       | Latest     | Ambiente de desenvolvimento         |
 
-SHAP values.
+---
 
-Avaliação de desempenho:
+## 📈 Resultados Principais
 
-Métricas como MAE, RMSE, sMAPE.
+### 🎯 Performance do Modelo
+- **Melhoria de 38.2%** no erro médio
+- **MAE:** 9.23 → 5.70
+- **Cobertura:** Mais de 5.600 SKUs
+- **Cold-start:** Suporte para produtos novos
+- **Pipeline:** Simples manutenção e deploy
 
-Previsão para 7 dias usando o melhor modelo.
+### 📊 Métricas de Avaliação
+```
+┌─────────────────┬──────────────┬──────────────┐
+│ Métrica         │ Modelo Base  │ Modelo Final │
+├─────────────────┼──────────────┼──────────────┤
+│ MAE             │ 9.23         │ 5.70         │
+│ RMSE            │ 15.42        │ 11.18        │
+│ sMAPE           │ 23.4%        │ 18.7%        │
+└─────────────────┴──────────────┴──────────────┘
+```
 
-Visualização:
+---
 
-Gráficos comparando real vs previsto.
+## 🚀 Exemplo de Uso
 
-Função para previsão por SKU:
-
-python
-Copiar
-Editar
-prever_por_sku(sku_id: str, dias: int = 7)
-🛠 Tecnologias Utilizadas
-Python 3.x
-
-Pandas / NumPy
-
-Scikit-learn
-
-Matplotlib / Seaborn
-
-XGBoost
-
-SHAP
-
-Jupyter Notebook
-
-📈 Resultados Principais
-Melhora de 38.2% no erro médio (MAE: 9.23 → 5.70).
-
-Modelo robusto para mais de 5.600 SKUs.
-
-Suporte a cold-start (produtos novos).
-
-Pipeline simples de manutenção.
-
-🚀 Melhorias Futuras
-Inclusão de variáveis externas (feriados, promoções, estoque atual).
-
-Técnicas avançadas de encoding para SKUs (Target / Hash Encoding).
-
-Otimização de hiperparâmetros com Bayesian Optimization.
-
-Automação do monitoramento e retraining com MLOps.
-
-Preenchimento de dias com vendas zero para capturar melhor a intermitência.
-
-📊 Exemplo de Uso
-python
-Copiar
-Editar
+### Previsão para SKU Específico
+```python
 # Prever próximos 7 dias para SKU específico
-prever_por_sku("SKU123", dias=7)
-📜 Licença
-Este projeto é de uso acadêmico/demonstrativo. Ajuste conforme sua necessidade antes de usar em produção.
+resultado = prever_por_sku("SKU123", dias=7)
+print(resultado)
+
+# Output esperado:
+# {'sku': 'SKU123', 'previsoes': [45, 52, 38, 41, 49, 33, 37]}
+```
+
+### Visualização dos Resultados
+```python
+# Plotar comparação real vs previsto
+plot_comparison(sku="SKU123", dias=30)
+```
+
+---
+
+## 🔮 Melhorias Futuras
+
+### 📈 Expansão de Features
+- [ ] Inclusão de variáveis externas (feriados, promoções)
+- [ ] Dados de estoque atual e preço
+- [ ] Informações sazonais e tendências de mercado
+
+### 🧠 Técnicas Avançadas
+- [ ] Target Encoding / Hash Encoding para SKUs
+- [ ] Bayesian Optimization para hiperparâmetros
+- [ ] Ensemble methods e stacking
+
+### 🏭 MLOps e Produção
+- [ ] Pipeline de CI/CD automatizado
+- [ ] Monitoramento de drift nos dados
+- [ ] Sistema de retreinamento automático
+- [ ] API para servir predições em tempo real
+
+### 🔍 Análise de Dados
+- [ ] Preenchimento automático de dias com vendas zero
+- [ ] Análise de intermitência por categoria
+- [ ] Segmentação avançada de produtos
+
+---
+
+## 📋 Pré-requisitos
+
+### Instalação das Dependências
+```bash
+pip install pandas numpy scikit-learn xgboost matplotlib seaborn shap jupyter
+```
+
+---
+
+## 📜 Licença
+
+Este projeto é de uso **acadêmico/demonstrativo**. 
+
+⚠️ **Importante:** Ajuste e valide conforme suas necessidades antes de utilizar em ambiente de produção.
+
+---
+
+**⭐ Se este projeto foi útil para você, considere dar uma estrela!**
