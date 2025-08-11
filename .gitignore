@@ -1,0 +1,72 @@
+# =========================
+# Python
+# =========================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pkl
+*.pickle
+*.db
+*.sqlite3
+
+# =========================
+# Ambientes Virtuais
+# =========================
+.env
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+# =========================
+# Logs e Debug
+# =========================
+*.log
+*.out
+*.err
+
+# =========================
+# Dados Temporários
+# =========================
+*.csv
+*.tsv
+*.parquet
+*.feather
+*.h5
+*.hdf5
+*.json
+*.xlsx
+*.xls
+*.zip
+*.tar.gz
+*.tgz
+*.bak
+
+# =========================
+# Checkpoints de Modelos
+# =========================
+*.ckpt
+*.pt
+*.pth
+*.onnx
+*.joblib
+
+# =========================
+# IDEs
+# =========================
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# =========================
+# Jupyter Notebooks
+# =========================
+.ipynb_checkpoints
+
+# =========================
+# Sistema Operacional
+# =========================
+.DS_Store
+Thumbs.db
